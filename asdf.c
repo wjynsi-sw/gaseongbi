@@ -1,10 +1,9 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
-
 
 int what_i_num(int item)
 {
-	int i=0;
+	int i = 0;
 	while (1)
 	{
 		printf("비교 상품 개수를 입력해주세요 (현재 %d개)\n", item);
@@ -19,15 +18,15 @@ int what_i_num(int item)
 	return i;
 }
 
-float what_seil_size(double *cnt)
+float what_seil_size(double* cnt)
 {
 	int i, n, x;
 	printf("할인의 종류를 입력하시요.\n");
-	printf("1+1\t[0]\n");
-	printf("2+1\t[1]\n");
-	printf("n+1\t[2]\n");
-	printf("n개 사면 x%% 할인\t[3]\n");
-	printf("할인 없음 \t [4]\n");
+	printf("1+1\t\t  [0]\n");
+	printf("2+1\t\t  [1]\n");
+	printf("n+1\t\t  [2]\n");
+	printf("n개 사면 x%% 할인  [3]\n");
+	printf("할인 없음 \t  [4]\n");
 
 	while (1)
 	{
@@ -43,17 +42,19 @@ float what_seil_size(double *cnt)
 		case 2:
 			printf("n?\n");
 			scanf("%d", &n);
-			if (n<1){
+			if (n < 1) {
 				printf("그러면 버그나요. 할인 종류부터 다시 입력해주세요.\n");
-				continue;}
+				continue;
+			}
 			*cnt = n + 1;
 			return (float)n / (n + 1);
 		case 3:
 			printf("n?\n");
 			scanf("%d", &n);
-			if (n<1){
+			if (n < 1) {
 				printf("그러면 버그나요. 할인 종류부터 다시 입력해주세요.\n");
-				continue;}
+				continue;
+			}
 			printf("x?\n");
 			scanf("%d", &x);
 			*cnt = n;
@@ -109,8 +110,8 @@ int main()
 			break;
 		}
 
-	}//뭐를 얼마나 몇개씩 구할지 정하는 과정
-	
+	}//뭐를 넣을지 말지 정하는 거
+
 	double nomal[10];//기본 가격 넣는 정수값
 	double weight[10];//무게 넣는 정수값
 	double seil[10];//할인값 넣는 정수값
@@ -121,7 +122,7 @@ int main()
 	for (i = 0; i < item_num;i++)
 	{
 		printf("\n\n===== 현재 %d 번째 상품 계산중 =====\n\n", i + 1);
-		printf("%d 번째 상품의 가격을 입력하시요.\n",i+1);
+		printf("%d 번째 상품의 가격을 입력하시요.\n", i + 1);
 		scanf("%lf", &nomal[i]);
 		if (flag_wei == 1)
 		{
@@ -147,8 +148,8 @@ int main()
 	printf("\n입력 완료\n\n");
 	for (i = 0;i < item_num;i++)
 	{
-		gaseongbi[i] = (nomal[i] * seil[i] + (deliv[i]/count[i])) / weight[i];
-		printf("==== %d 번 상품\n원가: %.0f ====\n", i + 1, nomal[i]);
+		gaseongbi[i] = (nomal[i] * seil[i] + (deliv[i] / count[i])) / weight[i];
+		printf("==== %d 번 상품 ====\n원가: %.0f\n", i + 1, nomal[i]);
 		if (flag_wei == 1) printf("무게: %.2f (g/mL)\n", weight[i]);
 		if (flag_seil == 1) printf("할인률: %.2f %%\n개수: %.0f\n", (1.0 - seil[i]) * 100, count[i]);
 		if (flag_deli == 1) printf("배달비: %.2f\n", deliv[i]);
@@ -156,7 +157,7 @@ int main()
 		if (i > 0 && gaseongbi[i] < gaseongbi[best])
 			best = i;
 	}
-	printf("========\n가성비 상품: %d 번 상품\n" ,best+1);
+	printf("========\n가성비 상품: %d 번 상품\n", best + 1);
 
 	return 0;
 }
