@@ -48,7 +48,7 @@ float what_seil_size(double *cnt)
 		case 3:
 			printf("n?\n");
 			scanf("%d", &n);
-			if (n<1)(
+			if (n<1){
 				printf("그러면 버그나요.\n");
 				continue;}
 			printf("x?\n");
