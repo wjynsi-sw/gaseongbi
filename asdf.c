@@ -147,7 +147,8 @@ int main()
 		if (flag_deli == 1) printf("배달비: %lf\n", deliv[i]);
 		printf("단가: %lf\n\n\n", gaseongbi[i]);
 		if (i > 0 && gaseongbi[i] < gaseongbi[best])
-			best = i;
+			best = i+1;
 	}
+	printf("가성비 상품: %d 번 상품\n" ,best);
 	
 }
