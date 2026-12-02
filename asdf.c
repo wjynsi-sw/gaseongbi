@@ -144,19 +144,19 @@ int main()
 	}
 	double gaseongbi[10];//최종 가성비 넣는 곳
 	int best = 0;//가성비 상품의 번호
-	printf("\n입력 완료\n");
+	printf("\n입력 완료\n\n");
 	for (i = 0;i < item_num;i++)
 	{
 		gaseongbi[i] = (nomal[i] * seil[i] + (deliv[i]/count[i])) / weight[i];
-		printf("%d 번 상품\n원가: %.0f\n", i + 1, nomal[i]);
-		if (flag_wei == 1) printf("무게: %lf (g/mL)\n", weight[i]);
+		printf("==== %d 번 상품\n원가: %.0f ====\n", i + 1, nomal[i]);
+		if (flag_wei == 1) printf("무게: %.2f (g/mL)\n", weight[i]);
 		if (flag_seil == 1) printf("할인률: %.2f %%\n개수: %.0f\n", (1.0 - seil[i]) * 100, count[i]);
-		if (flag_deli == 1) printf("배달비: %lf\n", deliv[i]);
+		if (flag_deli == 1) printf("배달비: %.2f\n", deliv[i]);
 		printf("단가: %.2f\n\n\n", gaseongbi[i]);
 		if (i > 0 && gaseongbi[i] < gaseongbi[best])
 			best = i;
 	}
-	printf("가성비 상품: %d 번 상품\n" ,best+1);
+	printf("========\n가성비 상품: %d 번 상품\n" ,best+1);
 
 	return 0;
 }
