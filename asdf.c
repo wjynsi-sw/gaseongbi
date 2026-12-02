@@ -48,6 +48,9 @@ float what_seil_size(double *cnt)
 		case 3:
 			printf("n?\n");
 			scanf("%d", &n);
+			if (n<1)(
+				printf("그러면 버그나요.\n");
+				continue;}
 			printf("x?\n");
 			scanf("%d", &x);
 			*cnt = n;
@@ -56,6 +59,7 @@ float what_seil_size(double *cnt)
 			*cnt = 1;
 			return 1.0;
 		default:
+			printf("다시 입력해주세요.");
 			continue;
 		}
 	}
@@ -135,7 +139,7 @@ int main()
 		}
 		else deliv[i] = 0.0;
 	}
-	double gaseongbi[20];//최종 가성비 넣는 곳
+	double gaseongbi[10];//최종 가성비 넣는 곳
 	int best = 0;//가성비 상품의 번호
 	printf("\n입력 완료\n");
 	for (i = 0;i < item_num;i++)
@@ -143,12 +147,13 @@ int main()
 		gaseongbi[i] = (nomal[i] * seil[i] + (deliv[i]/count[i])) / weight[i];
 		printf("%d 번 상품\n원가: %lf\n", i + 1, nomal[i]);
 		if (flag_wei == 1) printf("무게: %lf (g/mL)\n", weight[i]);
-		if (flag_seil == 1) printf("할인률: %lf\n개수: %lf\n", seil[i], count[i]);
+		if (flag_seil == 1) printf("할인률: %lf\n개수: %lf\n", (1.0 - seil[i]) * 100, count[i]);
 		if (flag_deli == 1) printf("배달비: %lf\n", deliv[i]);
 		printf("단가: %lf\n\n\n", gaseongbi[i]);
 		if (i > 0 && gaseongbi[i] < gaseongbi[best])
-			best = i+1;
+			best = i;
 	}
-	printf("가성비 상품: %d 번 상품\n" ,best);
-	
+	printf("가성비 상품: %d 번 상품\n" ,best+1);
+
+	return 0;
 }
