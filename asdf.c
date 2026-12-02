@@ -43,13 +43,16 @@ float what_seil_size(double *cnt)
 		case 2:
 			printf("n?\n");
 			scanf("%d", &n);
+			if (n<1){
+				printf("그러면 버그나요. 할인 종류부터 다시 입력해주세요.\n");
+				continue;}
 			*cnt = n + 1;
 			return (float)n / (n + 1);
 		case 3:
 			printf("n?\n");
 			scanf("%d", &n);
 			if (n<1){
-				printf("그러면 버그나요.\n");
+				printf("그러면 버그나요. 할인 종류부터 다시 입력해주세요.\n");
 				continue;}
 			printf("x?\n");
 			scanf("%d", &x);
@@ -59,7 +62,7 @@ float what_seil_size(double *cnt)
 			*cnt = 1;
 			return 1.0;
 		default:
-			printf("다시 입력해주세요.");
+			printf("다시 입력해주세요.\n");
 			continue;
 		}
 	}
@@ -145,11 +148,11 @@ int main()
 	for (i = 0;i < item_num;i++)
 	{
 		gaseongbi[i] = (nomal[i] * seil[i] + (deliv[i]/count[i])) / weight[i];
-		printf("%d 번 상품\n원가: %lf\n", i + 1, nomal[i]);
+		printf("%d 번 상품\n원가: %.0f\n", i + 1, nomal[i]);
 		if (flag_wei == 1) printf("무게: %lf (g/mL)\n", weight[i]);
-		if (flag_seil == 1) printf("할인률: %lf\n개수: %lf\n", (1.0 - seil[i]) * 100, count[i]);
+		if (flag_seil == 1) printf("할인률: %.2f %%\n개수: %.0f\n", (1.0 - seil[i]) * 100, count[i]);
 		if (flag_deli == 1) printf("배달비: %lf\n", deliv[i]);
-		printf("단가: %lf\n\n\n", gaseongbi[i]);
+		printf("단가: %.2f\n\n\n", gaseongbi[i]);
 		if (i > 0 && gaseongbi[i] < gaseongbi[best])
 			best = i;
 	}
